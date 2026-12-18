@@ -1,1 +1,56 @@
-Welcome to the JADE-Touch wiki!
+← [Projektseite](https://github.com/AndiCologne/JADE-Touch) · [Wiki-Übersicht](https://github.com/AndiCologne/JADE-Touch/wiki)
+
+Firmware selbst bauen und aufspielen.
+
+Getestet mit `arduino-cli` 1.6 auf einem Raspberry Pi 5.
+
+**0. Repository holen**
+
+```bash
+git clone https://github.com/AndiCologne/JADE-Touch.git
+cd JADE-Touch
+```
+
+**1. ESP32-Unterstützung installieren**
+
+```bash
+arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core update-index
+arduino-cli core install esp32:esp32@3.3.13
+```
+
+Getestet mit Core 3.3.13. Die Version 4.0 ist noch nicht getestet.
+
+**2. Bibliotheken installieren**
+
+```bash
+arduino-cli lib install LovyanGFX U8g2 WiFiManager ArduinoJson
+```
+
+Getestete Versionen: LovyanGFX 1.3.0, U8g2 2.36 (nur für die Schriften), WiFiManager 2.0.17, ArduinoJson 7.4. Der Treiber für den Audio-Codec (`es8311.cpp`, Apache-2.0, von Espressif) liegt im Sketch-Ordner. Er ist so angepasst, dass er über `Wire` spricht. Der Originaltreiber aus den Freenove-Beispielen bringt das Board mit Core 3.x in eine Neustart-Schleife („CONFLICT! driver_ng“).
+
+**3. Passwort für Updates per WLAN** (optional): `JADE_Touch/secrets.h` anlegen:
+
+```c
+#pragma once
+#define OTA_PASSWORD "ein-langes-zufälliges-passwort"
+```
+
+**4. Kompilieren und per USB hochladen**
+
+```bash
+FQBN="esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=opi"
+arduino-cli compile --fqbn "$FQBN" --upload -p /dev/ttyACM0 JADE_Touch
+```
+
+Das Board meldet sich über seine eingebaute USB-Schnittstelle, unter Linux als `/dev/ttyACM0`, auf dem Mac als `/dev/cu.usbmodem…`. Klappt das Hochladen nicht, die Taste BOOT gedrückt halten und kurz RESET drücken.
+
+**5. Weitere Updates per WLAN**
+
+```bash
+arduino-cli compile --fqbn "$FQBN" --output-dir build JADE_Touch
+python3 ~/.arduino15/packages/esp32/hardware/esp32/3.3.13/tools/espota.py \
+  -i jade-touch.local -a "DEIN-OTA-PASSWORT" -f build/JADE_Touch.ino.bin
+```
+
+Danach geht es mit der [Ersten Einrichtung](https://github.com/AndiCologne/JADE-Touch#erste-einrichtung) weiter.
