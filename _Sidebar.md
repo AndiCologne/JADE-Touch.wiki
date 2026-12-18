@@ -2,7 +2,7 @@
 
 - [Übersicht](Home)
 - [Installation](Installation)
-- [Sprachdienst](Sprachdienst)
+- [Sprachdienst (optional)](Sprachdienst)
 - [Schnittstellen](Schnittstellen)
 - [Technische Details](Technische-Details)
 - [Projektstruktur](Projektstruktur)

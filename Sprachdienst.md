@@ -1,6 +1,8 @@
 ← [Projektseite](https://github.com/AndiCologne/JADE-Touch) · [Wiki-Übersicht](https://github.com/AndiCologne/JADE-Touch/wiki)
 
-Natürlicher klingende Stimmen über einen kleinen Dienst im Heimnetz.
+> **Nicht nötig für den normalen Betrieb.** JADE Touch spricht von Haus aus mit der Stimme von Google Translate, die es direkt aus dem Internet lädt. Dafür braucht es nur das WLAN, kein weiteres Gerät, kein Konto und keine Einrichtung. Diese Seite ist nur für Bastler, die zusätzlich einen eigenen Rechner im Heimnetz (z. B. einen Raspberry Pi) betreiben und eine andere Stimme möchten.
+
+Der optionale JADE-Sprachdienst liefert natürlicher klingende Stimmen über einen kleinen Dienst im Heimnetz.
 
 Wer eine natürlicher klingende Stimme möchte, kann einen kleinen Dienst im Heimnetz betreiben (`sprachdienst/jade_tts.py`) und seine Adresse eintragen. Die Weboberfläche hat dafür kein Feld, eingetragen wird über die Schnittstelle:
 
