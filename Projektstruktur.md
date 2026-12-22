@@ -14,8 +14,10 @@ JADE-Touch/
 │   ├── types.h          Datenstrukturen
 │   ├── es8311.*         Treiber für den Audio-Codec (Espressif, angepasst)
 │   └── secrets.h        OTA-Passwort, nur lokal (nicht im Repository)
+├── build.sh             kompilieren, per USB hochladen oder per WLAN aktualisieren
 ├── tools/
-│   └── promis.py        erzeugt promis.h aus Wikipedia und Wikidata
+│   ├── promis.py        erzeugt promis.h aus Wikipedia und Wikidata
+│   └── build_history.py erzeugt history/fallback.txt für „Heute vor …“ (auf die Speicherkarte kopieren)
 ├── gehaeuse/            3D-Druck-Gehäuse (Bambu Studio, CC BY-SA 4.0) und Renderings
 ├── sprachdienst/
 │   ├── jade_tts.py        Sprachdienst (Text → WAV)
