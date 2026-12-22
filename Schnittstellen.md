@@ -22,6 +22,7 @@ Wie bei JADE (`/`, `/api/state`, `/api/config`, `/wifi`), dazu:
 | `/photo?f=001.jpg` | GET | Ein Foto von der Karte |
 | `/api/photo` | POST | Foto hochladen (multipart, Feld `f`, Baseline-JPEG bis 4 MB), wird als nächste Nummer gespeichert |
 | `/api/photo/del` | POST | Foto löschen, `f=001.jpg` |
+| `/api/history` | POST | `fallback.txt` für „Heute vor …“ hochladen (multipart, Feld `f`, Zeilen `MM-DD\|Jahr\|Text`), ersetzt `/history/fallback.txt` auf der Karte erst nach vollständiger Übertragung |
 | `/api/restart` | POST | JADE Touch neu starten (Einstellungen bleiben erhalten) |
 | `/api/mic` | GET | Lautester Mikrofonpegel seit der letzten Abfrage in dB, Weckschwelle, Standby-Zustand (`{"l":-73,"t":-51,"s":1}`) |
 

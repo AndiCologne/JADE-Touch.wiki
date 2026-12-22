@@ -17,7 +17,7 @@ JADE-Touch/
 ├── build.sh             kompilieren, per USB hochladen oder per WLAN aktualisieren
 ├── tools/
 │   ├── promis.py        erzeugt promis.h aus Wikipedia und Wikidata
-│   └── build_history.py erzeugt history/fallback.txt für „Heute vor …“ (auf die Speicherkarte kopieren)
+│   └── build_history.py erzeugt history/fallback.txt für „Heute vor …“ (per `/api/history` hochladen)
 ├── gehaeuse/            3D-Druck-Gehäuse (Bambu Studio, CC BY-SA 4.0) und Renderings
 ├── sprachdienst/
 │   ├── jade_tts.py        Sprachdienst (Text → WAV)
